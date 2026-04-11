@@ -1,0 +1,47 @@
+name: Feature request
+description: Suggest an improvement to the Krid library or sample app.
+title: "[Feature]: "
+labels:
+  - enhancement
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please describe the user problem first. Avoid jumping straight to the implementation unless the API direction is clear.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - rendering
+        - API design
+        - labels / legends
+        - styling / theming
+        - accessibility
+        - performance
+        - sample app
+        - docs
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      placeholder: What is currently hard, impossible, or awkward?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      placeholder: Describe the API or behavior you want.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: textarea
+    id: example
+    attributes:
+      label: Example usage
+      render: kotlin

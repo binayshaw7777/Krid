@@ -1,0 +1,66 @@
+name: Bug report
+description: Report a defect in the Krid library or sample app.
+title: "[Bug]: "
+labels:
+  - bug
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please provide a focused bug report. If the problem is in the library, prefer a minimal reproduction over a screenshot-only report.
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Affected area
+      options:
+        - krid library
+        - sample app
+        - docs
+        - build / tooling
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Krid version or commit
+      placeholder: 0.1.0 / main / commit SHA
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device / emulator
+      placeholder: Pixel 8 / API 35 emulator
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Render KridGrid with...
+        2. Scroll horizontally...
+        3. Observe...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Minimal code sample
+      render: kotlin
+  - type: textarea
+    id: extra
+    attributes:
+      label: Extra context
+      description: Stack trace, screenshots, video, logs, or related links.
