@@ -19,7 +19,7 @@ The library should be reusable in any Compose app while the sample app acts as a
 ## Non-Goals For Initial Slice
 - Backend analytics pipeline
 - Remote data sync
-- Full design-system packaging for Maven publishing
+- Full design-system packaging for long-term package hosting
 - Desktop/iOS targets
 
 ## Proposed Architecture
@@ -90,3 +90,4 @@ The library should be reusable in any Compose app while the sample app acts as a
 - Keep module name as `krid` and artifact name later as `krid`.
 - Start without third-party color picker dependency unless the built-in sliders become too limiting.
 - Keep logging lightweight until behavior justifies Timber.
+- Use JitPack as the first public distribution path, then revisit a longer-term package host later.

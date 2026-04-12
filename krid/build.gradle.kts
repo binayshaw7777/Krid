@@ -2,14 +2,12 @@ plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-    id("com.vanniktech.maven.publish") version "0.32.0"
+    `maven-publish`
 }
 
 android {
     namespace = "com.binayshaw7777.krid"
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 24
@@ -51,50 +49,18 @@ dependencies {
     testImplementation(libs.junit)
 }
 
-mavenPublishing {
-    coordinates(
-        project.findProperty("GROUP") as String,
-        project.findProperty("POM_ARTIFACT_ID") as String,
-        project.findProperty("VERSION_NAME") as String
-    )
+group = "com.github.binayshaw7777.Krid"
+version = "0.1.0"
 
-    publishToMavenCentral()
-    signAllPublications()
-
-    configure(
-        com.vanniktech.maven.publish.AndroidSingleVariantLibrary(
-            variant = "release",
-            sourcesJar = true,
-            publishJavadocJar = true
-        )
-    )
-
-    pom {
-        name.set(project.findProperty("POM_NAME") as String)
-        description.set(project.findProperty("POM_DESCRIPTION") as String)
-        inceptionYear.set(project.findProperty("POM_INCEPTION_YEAR") as String)
-        url.set(project.findProperty("POM_URL") as String)
-
-        licenses {
-            license {
-                name.set(project.findProperty("POM_LICENSE_NAME") as String)
-                url.set(project.findProperty("POM_LICENSE_URL") as String)
-                distribution.set(project.findProperty("POM_LICENSE_DIST") as String)
+afterEvaluate {
+    publishing {
+        publications {
+            register<MavenPublication>("release") {
+                groupId = project.group.toString()
+                artifactId = "krid"
+                version = project.version.toString()
+                from(components["release"])
             }
-        }
-
-        developers {
-            developer {
-                id.set(project.findProperty("POM_DEVELOPER_ID") as String)
-                name.set(project.findProperty("POM_DEVELOPER_NAME") as String)
-                email.set(project.findProperty("POM_DEVELOPER_EMAIL") as String)
-            }
-        }
-
-        scm {
-            url.set(project.findProperty("POM_SCM_URL") as String)
-            connection.set(project.findProperty("POM_SCM_CONNECTION") as String)
-            developerConnection.set(project.findProperty("POM_SCM_DEV_CONNECTION") as String)
         }
     }
 }

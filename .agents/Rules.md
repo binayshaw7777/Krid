@@ -22,6 +22,7 @@
 - Record major assumptions in `Plan.md`.
 - If parallel agents are used later, assign disjoint ownership by file/module.
 - Do not rewrite unrelated user changes.
+- Never open or print populated local secret files such as `gradle.publish.properties`, `publish.properties`, `secrets.properties`, or real `.env` files. Only verify their existence or use them indirectly through tooling.
 
 ## Quality Rules
 - Build before marking a task done when code changed.

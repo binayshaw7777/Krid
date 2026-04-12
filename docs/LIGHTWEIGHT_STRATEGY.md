@@ -112,5 +112,5 @@ For the next phase, the highest-leverage changes are:
 1. tighten the public API surface
 2. add ABI validation
 3. add CI verification
-4. prepare Maven Central publishing metadata
+4. prepare lightweight JitPack release metadata and tagged build flow
 5. keep the sample app expressive without bloating the library

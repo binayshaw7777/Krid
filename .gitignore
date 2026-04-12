@@ -1,7 +1,9 @@
 *.iml
 .gradle
+.gradle-*
 .gradle-local
 .gradle-project-cache
+.android-*
 /local.properties
 /.idea/caches
 /.idea
@@ -35,4 +37,3 @@ pubring.*
 secring.*
 .env
 .env.*
-!.env.example
