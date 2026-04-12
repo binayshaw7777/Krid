@@ -31,7 +31,7 @@ repositories {
 
 ```kotlin
 dependencies {
-    implementation("com.github.binayshaw7777.Krid:krid:v0.1.0")
+    implementation("com.github.binayshaw7777:Krid:v0.1.0")
 }
 ```
 

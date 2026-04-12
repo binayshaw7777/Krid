@@ -64,7 +64,7 @@ Ask JitPack to build the chosen tag.
 
 ### 6. Verify the dependency coordinates
 
-For a multi-module GitHub repo, the expected shape is:
+JitPack verified the artifact with these coordinates:
 
 ```kotlin
 repositories {
@@ -72,11 +72,9 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.binayshaw7777.Krid:krid:v0.1.0")
+    implementation("com.github.binayshaw7777:Krid:v0.1.0")
 }
 ```
-
-If JitPack resolves the artifact differently, use the coordinates shown on the JitPack page for the successful build.
 
 ## Local Verification Command
 
@@ -91,4 +89,4 @@ This is the main repo-side check before tagging:
 - JitPack needs the repo to be public.
 - Android builds on JitPack usually need an explicit Java version, which is why this repo uses `jitpack.yml`.
 - If the build fails, check the JitPack build log first. Most failures are Gradle, JDK, or Android SDK setup issues.
-- If the artifact coordinates are not what we expect, verify the generated publication name and the module path shown in the JitPack build page.
+- JitPack published `com.github.binayshaw7777:Krid:v0.1.0`, so docs should follow the artifact shown by JitPack rather than the local Maven publication coordinates.

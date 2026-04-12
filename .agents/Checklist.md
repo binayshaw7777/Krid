@@ -36,5 +36,5 @@
 - [x] Add `jitpack.yml` with Java 17
 - [ ] Verify clean JitPack-style build from a fresh Gradle home
 - [x] Add JitPack dependency instructions to docs
-- [ ] Create and push the release tag
-- [ ] Trigger and verify the JitPack build
+- [x] Create and push the release tag
+- [x] Trigger and verify the JitPack build
