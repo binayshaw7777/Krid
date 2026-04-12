@@ -20,7 +20,7 @@ env:
   ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.ORG_GRADLE_PROJECT_signingInMemoryKeyPassword }}
 
 jobs:
-  build_release:
+  build_and_publish:
     name: Build release artifact
     runs-on: ubuntu-latest
 
@@ -32,7 +32,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -47,28 +47,18 @@ jobs:
           path: krid/build/outputs/aar/*.aar
           if-no-files-found: error
 
-  publish_to_central:
-    name: Publish to Maven Central
-    runs-on: ubuntu-latest
-    needs: build_release
-    if: ${{ env.CENTRAL_PORTAL_USERNAME != '' && env.CENTRAL_PORTAL_PASSWORD != '' && env.ORG_GRADLE_PROJECT_signingInMemoryKey != '' && env.ORG_GRADLE_PROJECT_signingInMemoryKeyPassword != '' }}
-    permissions:
-      contents: read
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - name: Check Maven Central publishing secrets
+        id: central_secrets
+        shell: bash
+        run: |
+          if [[ -n "${CENTRAL_PORTAL_USERNAME}" && -n "${CENTRAL_PORTAL_PASSWORD}" && -n "${ORG_GRADLE_PROJECT_signingInMemoryKey}" && -n "${ORG_GRADLE_PROJECT_signingInMemoryKeyPassword}" ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Publish Krid to Maven Central
+        if: ${{ steps.central_secrets.outputs.ready == 'true' }}
         env:
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ env.CENTRAL_PORTAL_USERNAME }}
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ env.CENTRAL_PORTAL_PASSWORD }}
@@ -76,14 +66,8 @@ jobs:
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ env.ORG_GRADLE_PROJECT_signingInMemoryKeyPassword }}
         run: ./gradlew :krid:publishToMavenCentral
 
-  publish_skipped:
-    name: Publish skipped
-    runs-on: ubuntu-latest
-    needs: build_release
-    if: ${{ !(env.CENTRAL_PORTAL_USERNAME != '' && env.CENTRAL_PORTAL_PASSWORD != '' && env.ORG_GRADLE_PROJECT_signingInMemoryKey != '' && env.ORG_GRADLE_PROJECT_signingInMemoryKeyPassword != '') }}
-
-    steps:
       - name: Explain publishing status
+        if: ${{ steps.central_secrets.outputs.ready != 'true' }}
         run: |
           echo "Krid Maven Central publishing is configured but not armed."
           echo "Build succeeded, but required secrets and final metadata are not ready yet."
